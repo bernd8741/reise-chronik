@@ -31,7 +31,11 @@ window.REISECHRONIK_DATA = {
         { id: 'tz-05', file: '05-Serengeti_Tag_6', title: 'Serengeti – Tag 6', subtitle: 'Unterwegs durch die weiten Landschaften der Serengeti', audio: true, markers: [] },
         { id: 'tz-06', file: '06-Ngorogoro_Tag_7', title: 'Ngorongoro – Tag 7', subtitle: 'Gnuherden und die Weite der Savanne', audio: true, markers: [] },
         { id: 'tz-07', file: '07-Foresight_Tag_8', title: 'Foresight Eco-Lodge – Tag 8', subtitle: 'Ein ruhiger Morgen mitten im Grünen', audio: true, markers: [] },
-        { id: 'tz-08', file: '08-Hadzabe_Tag_9', title: 'Hadzabe – Tag 9', subtitle: 'Begegnungen mit den Hadzabe', audio: true, markers: [] }
+        { id: 'tz-08', file: '08-Hadzabe_Tag_9', title: 'Hadzabe – Tag 9', subtitle: 'Begegnungen mit den Hadzabe', audio: true, markers: [] },
+        { id: 'tz-09', file: '09-School_Tag_10', title: 'Schulbesuch – Tag 10', subtitle: 'Einblicke in den Schulalltag', audio: true, markers: [] },
+        { id: 'tz-10', file: '10-Maasai_Tag_11', title: 'Maasai – Tag 11', subtitle: 'Milch, Viehhaltung und Alltag', audio: true, markers: [] },
+        { id: 'tz-11', file: '11-Maasai_Tag_12', title: 'Maasai – Tag 12', subtitle: 'Weitere Begegnungen bei den Maasai', audio: true, markers: [] },
+        { id: 'tz-12', file: '12-Sansibar_Tag_13', title: 'Sansibar – Tag 13', subtitle: 'Zwischen Palmen und Meer', audio: true, markers: [] }
       ]
     },
     {
