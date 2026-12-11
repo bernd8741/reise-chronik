@@ -36,6 +36,11 @@ window.REISECHRONIK_DATA = {
         { id: 'tz-10', file: '10-Maasai_Tag_11', title: 'Maasai – Tag 11', subtitle: 'Milch, Viehhaltung und Alltag', audio: true, markers: [] },
         { id: 'tz-11', file: '11-Maasai_Tag_12', title: 'Maasai – Tag 12', subtitle: 'Weitere Begegnungen bei den Maasai', audio: true, markers: [] },
         { id: 'tz-12', file: '12-Sansibar_Tag_13', title: 'Sansibar – Tag 13', subtitle: 'Zwischen Palmen und Meer', audio: true, markers: [] }
+        ,{ id: 'tz-13', file: '13-Tauchen_Tag_14', title: 'Tauchen & Nussschale – Tag 14', subtitle: 'Unter Wasser und rund um die Nussschale', audio: null, markers: [] }
+        ,{ id: 'tz-14', file: '14-Delfine_Tag_15', title: 'Delfine, Sandbank & Barbecue – Tag 15', subtitle: 'Ein Tag auf dem Meer und an der Sandbank', audio: null, markers: [] }
+        ,{ id: 'tz-15', file: '15-Gewuerze_Affen_Stone_Town_Tag_16', title: 'Gewürze, Affen & Stone Town – Tag 16', subtitle: 'Gewürze, Begegnungen und Stone Town', audio: null, markers: [] }
+        ,{ id: 'tz-16', file: '16-Stone_Town_Elefant_Tag_17', title: 'Stone Town & Elefant – Tag 17', subtitle: 'Ein weiterer Tag in Stone Town', audio: null, markers: [] }
+        ,{ id: 'tz-17', file: '17-Tanzania_Epilog', title: 'Epilog – Afrika', subtitle: 'Rückblick auf die Reise', audio: null, markers: [] }
       ]
     },
     {
