@@ -1,0 +1,51 @@
+name: ElevenLabs Studio - Verbindungstest
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+    steps:
+      - name: Studio lesend prüfen
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import quote
+
+          key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+          if not key:
+              sys.exit("ELEVENLABS_API_KEY fehlt in den Repository-Secrets.")
+
+          def get(path):
+              req = Request("https://api.elevenlabs.io/v1/studio/" + path,
+                            headers={"xi-api-key": key, "Accept": "application/json"})
+              try:
+                  with urlopen(req, timeout=30) as resp:
+                      return json.load(resp)
+              except HTTPError as exc:
+                  sys.exit(f"Studio API: HTTP {exc.code}. Bitte Key, Berechtigungen und Tarif prüfen.")
+              except (URLError, TimeoutError, ValueError):
+                  sys.exit("Studio API: Verbindung oder Antwort fehlgeschlagen.")
+
+          projects = get("projects").get("projects", [])
+          print("Studio-Projektliste erfolgreich abgerufen.")
+          matches = [p for p in projects if any(
+              s in (str(p.get("name") or "") + " " + str(p.get("title") or "")).casefold()
+              for s in ("tansania", "tanzania", "zansania"))]
+          if not matches:
+              print("Kein eindeutig passendes Reiseprojekt gefunden.")
+          elif len(matches) > 1:
+              print("Mehrere passende Projekte gefunden. Keine automatische Auswahl.")
+          else:
+              project_id = quote(matches[0]["project_id"], safe="")
+              chapters = get(f"projects/{project_id}/chapters").get("chapters", [])
+              print("Passendes Reiseprojekt gefunden; Kapitelliste erfolgreich abgerufen.")
+              print(f"Anzahl Kapitel: {len(chapters)}")
+          print("Nur Lesezugriff getestet; keine Daten verändert.")
+          PY
